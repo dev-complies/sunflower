@@ -3,16 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sunflower Point-Lines</title>
+<title>Shreshtha — Sunflowers</title>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
-  canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+  canvas{position:fixed;inset:0 auto auto 0;width:100%;height:82%;display:block}
+  .dedication{position:fixed;inset:80% 0 0;display:flex;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;text-align:center;padding:0 16px 3vh;box-sizing:border-box;gap:8px}
+  .dedication h1{font:italic 400 clamp(40px,7.5vw,84px)/1.12 Georgia,'Times New Roman',serif;letter-spacing:.035em;margin:0;color:#ffe3a0;background:linear-gradient(110deg,#d49a29,#fff0bc 48%,#e5ae49);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 14px rgba(255,190,60,.24));animation:appear 1.8s ease-out both}
+  .dedication .ornament{display:flex;align-items:center;gap:10px;color:#d8ac53;font-size:10px;opacity:.8}
+  .ornament:before,.ornament:after{content:'';width:42px;height:1px;background:linear-gradient(90deg,transparent,#c99741)}
+  .ornament:after{transform:scaleX(-1)}
+  @keyframes appear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+  @media(prefers-reduced-motion:reduce){.dedication h1{animation:none}}
   #error{position:fixed;inset:0;display:grid;place-items:center;color:#ddd;font:15px system-ui;text-align:center;padding:30px}
   #error[hidden]{display:none}
 </style>
 </head>
 <body>
 <canvas id="gl" aria-label="Animated golden sunflower bouquet"></canvas>
+<div class="dedication"><h1>Shreshtha</h1><div class="ornament" aria-hidden="true">✦</div></div>
 <div id="error" hidden></div>
 <script>
 'use strict';
@@ -244,12 +252,12 @@ function main(){
   }
   let W,H;
   function resize(){
-    W=Math.max(1,innerWidth);H=Math.max(1,innerHeight);const dpr=Math.min(devicePixelRatio||1,1.75);
+    W=Math.max(1,cv.clientWidth);H=Math.max(1,cv.clientHeight);const dpr=Math.min(devicePixelRatio||1,1.75);
     cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);gl.viewport(0,0,cv.width,cv.height);
   }
   addEventListener('resize',resize);resize();
   const mouse={x:0,y:0,tx:0,ty:0};
-  addEventListener('pointermove',e=>{mouse.tx=e.clientX/W*2-1;mouse.ty=e.clientY/H*2-1;});
+  addEventListener('pointermove',e=>{mouse.tx=e.clientX/W*2-1;mouse.ty=e.clientY/innerHeight*2-1;});
   addEventListener('pointerleave',()=>{mouse.tx=0;mouse.ty=0;});
   let paused=matchMedia('(prefers-reduced-motion: reduce)').matches,t=0,last=performance.now();
   addEventListener('keydown',e=>{if(e.code==='Space'){paused=!paused;e.preventDefault();}});
